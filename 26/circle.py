@@ -175,7 +175,109 @@ obj1.car_info('BMW')
 
 obj2 = Truck()
 obj2.info()
-obj2.truck_info('Ford')'''
+obj2.truck_info('Ford')
 
 
+class Student:
+    def __init__(self, name, roll_no,marks):
+        self.name=name
+        self.roll_no=roll_no
+        self.marks=marks
+    
+    def display(self):
+        print("Name:",self.name)
+        print("Roll number:", self.roll_no)
+        print("Marks:", self.marks)
+    
+class StudentManagementSystem:
+    def __init__(self):
+        self.student_list=[]
+        
+    
+    def add_student(self,name,roll_no,marks):
+        student = Student(name,roll_no,marks)
+        self.student_list.append(student)
+        return True
+        
+    def display_student(self):
+        for student in self.student_list:
+            student.display()
+            
+    def find_student(self,roll_no):
+        for student in self.student_list:
+            if student.roll_no == roll_no:
+                return student
+        return None
+    
+            
+def main():
+    system = StudentManagementSystem()
+    system.add_student('Sarvesh',1,34)
+    system.add_student('XQZ',2,44)
+    system.add_student('Krish',3,50)
+    c=int(input("Enter roll_no to check :"))
+    found = system.find_student(c)
+    found.display()
+    system.display_student()
 
+
+if __name__ == '__main__':
+    main()
+    
+
+class Student:
+    def __init__(self, name, roll_no, marks):
+        self.name = name
+        self.roll_no = roll_no
+        self.marks = marks
+
+    def display(self):
+        print("Name:", self.name)
+        print("Roll number:", self.roll_no)
+        print("Marks:", self.marks)
+        print("-" * 20)
+
+
+class StudentManagementSystem:
+    def __init__(self):
+        self.student_list = []
+
+    def add_student(self, name, roll_no, marks):
+        student = Student(name, roll_no, marks)
+        self.student_list.append(student)
+        return True
+
+    def display_student(self):
+        for student in self.student_list:
+            student.display()
+
+    def find_student(self, roll_no):
+        for student in self.student_list:
+            if student.roll_no == roll_no:
+                return student
+        return None
+
+
+def main():
+    system = StudentManagementSystem()
+    system.add_student("Sarvesh", 1, 34)
+    system.add_student("XQZ", 2, 44)
+    system.add_student("Krish", 3, 50)
+
+    c = int(input("Enter roll_no to check: "))
+    found = system.find_student(c)
+
+    if found:
+        print("Student found:")
+        found.display()
+    else:
+        print("Student not found.")
+
+    print("All students:")
+    system.display_student()
+
+
+if __name__ == "__main__":
+    main()'''
+
+    

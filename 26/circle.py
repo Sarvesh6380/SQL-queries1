@@ -1,4 +1,4 @@
-import math
+'''import math
 
 class Shape:
     pass
@@ -14,7 +14,7 @@ class Circle(Shape):
         return 2 * math.pi * self.r
 
 
-r = 4
+r = int(input("Enter Radius to calculate: "))
 c1 = Circle(r)
 
 c_area = round(c1.cal_area(), 2)
@@ -22,3 +22,137 @@ c_peri = round(c1.cal_peri(), 2)
 
 print("Area:", c_area)
 print("Perimeter:", c_peri)
+
+# calculator using function
+class Calculator:
+    
+    def __init__(self,int_a,int_b):
+        self.int_a=int_a
+        self.int_b=int_b
+        
+    def add(self):
+        return self.int_a + self.int_b
+    
+    
+    def sub(self):
+        return self.int_a - self.int_b
+    
+    
+    def mul(self):
+        return self.int_a * self.int_b
+    
+    
+    def div(self):
+        return self.int_a / self.int_b
+    
+cal=Calculator(int(input("Enter a numbers:")),int(input("Enter another number for calculation:")))
+
+cal.add()
+cal.sub()
+cal.mul()
+cal.div()
+
+isRunning = True
+while True:
+    print("Enter your choice \n 1: Addition  \n 2: Substraction , \n 3: Multiplication  \n 4: Division \n 5:Exiting ")
+    try:
+        c = int(input())
+        if(c == 1):
+            print("Addition:",cal.add())
+        elif(c == 2):
+            print("Substraction:", cal.sub())
+        elif(c == 3):
+            print("Multiplication", cal.mul())
+        elif(c == 4):
+            print("Division:", cal.div())
+        elif(c == 5):
+            print("Exiting...")
+            break
+        else:
+            print("Select the option from menu")
+    except ValueError:
+        print("Enter Numerical value")  
+        
+class Animal:
+    def __init__(self, name, legs):
+        self.name = name
+        self.legs = legs
+class Dog(Animal):
+    def __init__(self, name, dog_breed, legs):
+        super().__init__(name, legs)
+        self.dog_breed = dog_breed
+    def display(self):
+        print(f"Name: {self.name}, Breed: {self.dog_breed}, Legs: {self.legs}")
+
+a1 = Animal("Bear", 2)
+d1 = Dog("Bruno", "German Shepherd", 4)
+print(f"Animal: {a1.name}, Legs: {a1.legs}")
+d1.display()
+
+class Company:
+    def get_company_name(self):
+        print("In parent class company")
+        return 'Google'
+    
+class Employee(Company):
+    def info(self):
+        c_name = super().get_company_name()
+        print("Krish works at", c_name)
+        
+emp = Employee()
+emp.info()
+emp.get_company_name()
+
+            
+class Vehicle:
+    def Vehicle_info(self):
+        print("Inside Vehicle class")
+class Car(Vehicle):
+    def car_info(self):
+        print("In child class Car")
+
+class SportsCar(Car):
+    def sports_car_info(self):
+        print("In grand child class SportsCar")
+
+s1 = SportsCar()
+s1.sports_car_info()
+s1.car_info()
+s1.Vehicle_info()
+
+
+class Mother:
+    def mother_name(self):
+        print("XQC")
+
+class Father(Mother):
+    def father_name(self):
+        print("Sarvesh")
+    
+class Son(Father):
+    def son_name(self):
+        print("Om")
+        
+m1 = Son()
+m1.son_name()
+m1.father_name()
+m1.mother_name()'''
+class Person:
+    def person_info(self,name,age):
+        print('Inside Person class')
+        print('Name:',name,'\t Age:',age)
+
+class Company:
+    def company_info(self, company_name , location):
+        print('Inside Company class')
+        print('Name:', company_name, '\t location',location)
+    
+class Employee(Person,Company):
+    def Employee_info(self, salary, skill):
+        print('Inside Employee class')
+        print('Salary:', salary, '\t Skill:', skill)
+        
+emp= Employee()
+emp.Employee_info(100000,'Python')
+emp.company_info('Google','BKC')
+emp.person_info('Sarvesh',22)

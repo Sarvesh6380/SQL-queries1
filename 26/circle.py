@@ -136,7 +136,7 @@ class Son(Father):
 m1 = Son()
 m1.son_name()
 m1.father_name()
-m1.mother_name()'''
+m1.mother_name()
 class Person:
     def person_info(self,name,age):
         print('Inside Person class')
@@ -156,3 +156,26 @@ emp= Employee()
 emp.Employee_info(100000,'Python')
 emp.company_info('Google','BKC')
 emp.person_info('Sarvesh',22)
+
+class Vehicle:
+    def info(self):
+        print ("This is Vehicle")
+        
+class Car(Vehicle):
+    def car_info(self,name):
+        print("Car name is :", name)
+    
+class Truck(Vehicle):
+    def truck_info(self,name):
+        print("Truck name is:", name)
+        
+obj1= Car()
+obj1.info()
+obj1.car_info('BMW')
+
+obj2 = Truck()
+obj2.info()
+obj2.truck_info('Ford')'''
+
+
+

@@ -1,65 +1,49 @@
-'''import math
-
-class Circle:
-    pi = 3.14
-
-    def __init__(self, radius):
-        self.radius = radius
-
-    def calculate_area(self):
-        return math.pi * self.radius * self.radius
-
-
-radius = float(input("Enter radius: "))
-circle = Circle(radius)
-area = circle.calculate_area()
-
-print("Area =", area)
-
-
-class Course_info:
+# calculator using function
+class Calculator:
     
-    def __init__(self,collegeName,courseName,duration,admission_year):
-        self.collegeName = collegeName
-        self.courseName = courseName
-        self.duration = duration
-        self.admission_year=admission_year
+    def __init__(self,int_a,int_b):
+        self.int_a=int_a
+        self.int_b=int_b
         
-        
-c1=Course_info("Saraswati","CSE(AIML)",4,2024)
-c1_name=c1.courseName
-c1_cname=c1.collegeName
-c1_duration=c1.duration
-c1_addyr=c1.admission_year
-print(" My Course is", c1_name, "of duration", c1_duration," years at ",c1_cname,". Got Admission in",c1_addyr)'''
-
-
-
-'''class BankAccount:
+    def add(self):
+        return self.int_a + self.int_b
     
-    def __init__(self,account_number,balance):
-        self.account_number=account_number
-        self.balance=balance
     
-    def deposit(self,amount):
-        self.__balance += amt
+    def sub(self):
+        return self.int_a - self.int_b
     
-    def withdraw(self, amount):
-        self.__balance -= amt
-'''
+    
+    def mul(self):
+        return self.int_a * self.int_b
+    
+    
+    def div(self):
+        return self.int_a / self.int_b
+    
+cal=Calculator(int(input("Enter a numbers:")),int(input("Enter another number for calculation:")))
 
-class Bank:
-    def __init__(self,ac_no,bal):
-        self.ac_no = ac_no
-        self.bal = bal
-    
-    def deposite(self, amount):
-        self.bal = bal+amount
-        print("Balance =",self.bal)
-        
-ac_no =1000
-bal = 2000
-amount = 3000
+'''cal.add()
+cal.sub()
+cal.mul()
+cal.div()'''
 
-b1 = Bank(ac_no, bal)
-b1.deposite(amount)
+isRunning = True
+while True:
+    print("Enter your choice \n 1: Addition  \n 2: Substraction , \n 3: Multiplication  \n 4: Division \n 5:Exiting ")
+    try:
+        c = int(input())
+        if(c == 1):
+            print("Addition:",cal.add())
+        elif(c == 2):
+            print("Substraction:", cal.sub())
+        elif(c == 3):
+            print("Multiplication", cal.mul())
+        elif(c == 4):
+            print("Division:", cal.div())
+        elif(c == 5):
+            print("Exiting...")
+            break
+        else:
+            print("Select the option from menu")
+    except ValueError:
+        print("Enter Numerical value")

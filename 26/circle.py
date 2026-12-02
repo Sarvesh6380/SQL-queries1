@@ -675,8 +675,7 @@ def main():
     menu(system)
 
 if __name__ == "__main__":
-    main()      '''
-    
+    main()      
 
 # shopping where we would display the product and after displaying we would take input from the user just like add to cart then get the final pricing 
 
@@ -715,20 +714,18 @@ class ShoppingCart:
             line_total = prod.price * qty
             print(f"{prod.name} x {qty} = {line_total:.2f}")
 
-    def calculate_final_pricing(self, tax_rate=0.18):
-        subtotal = sum(
+    def calculate_final_pricing(self):
+        return sum(
             entry["product"].price * entry["quantity"]
             for entry in self.items.values()
         )
-        tax = subtotal * tax_rate
-        final_total = subtotal + tax
-        return subtotal, tax, final_total
 
 
 def display_products(products):
     print("\n--- Available Products ---")
     for product in products.values():
         product.display()
+
 
 
 def shop(products):
@@ -741,7 +738,7 @@ def shop(products):
         print("Enter 'v' to view cart")
         print("Enter 'c' to checkout and get final pricing")
 
-        choice = input("Your choice: ").strip().lower()
+        choice = input("Your choice: ").strip()
 
         if choice == "v":
             cart.display_cart()
@@ -752,10 +749,8 @@ def shop(products):
                 continue
 
             cart.display_cart()
-            subtotal, tax, final_total = cart.calculate_final_pricing(tax_rate=0.18)
+            final_total = cart.calculate_final_pricing()
             print("-" * 28)
-            print(f"Subtotal:    {subtotal:.2f}")
-            print(f"GST (18%):   {tax:.2f}")
             print(f"Final Price: {final_total:.2f}")
             print("Thank you for shopping!")
             break
@@ -786,9 +781,9 @@ def shop(products):
 
 def main():
     products = {
-        1: Product(1, "Wireless Mouse", 799.0),
+        1: Product(1, "Laptop", 79999.0),
         2: Product(2, "Mechanical Keyboard", 2499.0),
-        3: Product(3, "USB-C Hub", 1299.0),
+        3: Product(3, "Mouse", 1299.0),
         4: Product(4, "Laptop Stand", 999.0),
     }
 
@@ -797,3 +792,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    
+    '''

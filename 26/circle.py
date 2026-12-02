@@ -278,6 +278,401 @@ def main():
 
 
 if __name__ == "__main__":
-    main()'''
+    main()
 
     
+
+class Student:
+    def __init__(self, name, roll_no, marks):
+        self.name = name
+        self.roll_no = roll_no
+        self.marks = marks
+
+    def display(self):
+        print("Name:", self.name)
+        print("Roll number:", self.roll_no)
+        print("Marks:", self.marks)
+        print("-" * 20)
+class StudentManagementSystem:
+    def __init__(self):
+        self.student_list = []
+
+    def add_student(self, name, roll_no, marks):
+        student = Student(name, roll_no, marks)
+        self.student_list.append(student)
+        return True
+
+    def remove_student(self, roll_no):
+        student = self.find_student(roll_no)
+        if student is not None:
+            self.student_list.remove(student)
+            return True
+        return False
+
+    def display_student(self):
+        if not self.student_list:
+            print("No students in the list.")
+            return
+        for student in self.student_list:
+            student.display()
+
+    def find_student(self, roll_no):
+        for student in self.student_list:
+            if student.roll_no == roll_no:
+                return student
+        return None
+    
+def menu(system):
+    while True:
+        print("\n1. Add student")
+        print("2. Remove student")
+        print("3. View list")
+        print("4. Exit")
+        choice = input("Enter choice (1-4): ").strip()
+        if choice == "1":
+            name = input("Enter name: ").strip()
+            try:
+                roll_no = int(input("Enter roll number: "))
+                marks = float(input("Enter marks: "))
+            except ValueError:
+                print("Invalid input. Roll number must be an integer and marks must be a number.")
+                continue
+            system.add_student(name, roll_no, marks)
+            print("Student added.")
+        elif choice == "2":
+            try:
+                roll_no = int(input("Enter roll number to remove: "))
+            except ValueError:
+                print("Invalid input. Roll number must be an integer.")
+                continue
+            if system.remove_student(roll_no):
+                print("Student removed.")
+            else:
+                print("Student not found.")
+        elif choice == "3":
+            print("\nAll students:")
+            system.display_student()
+        elif choice == "4":
+            print("Exiting...")
+            break
+        else:
+            print("Invalid choice. Enter 1, 2, 3, or 4.")
+
+def main():
+    system = StudentManagementSystem()
+    system.add_student("Sarvesh", 1, 34)
+    system.add_student("XQZ", 2, 44)
+    system.add_student("Krish", 3, 50)
+    menu(system)
+
+
+if __name__ == "__main__":
+    main() 
+    
+class Student:
+    def __init__(self, name, roll_no, marks):
+        self.name = name
+        self.roll_no = roll_no
+        self.marks = marks
+
+    def display(self):
+        print("Name:", self.name)
+        print("Roll Number:", self.roll_no)
+        print("Marks:", self.marks)
+        print("-" * 20)
+
+
+class StudentManagementSystem:
+    def __init__(self):
+        self.studentsList = []
+
+    def add_student(self, name, roll_no, marks):
+        student = Student(name, roll_no, marks)
+        self.studentsList.append(student)
+        return True
+
+    def display_students(self):
+        if not self.studentsList:
+            print("No student records found.")
+            return
+
+        for student in self.studentsList:
+            student.display()
+
+    def find_student(self, roll_no):
+        for student in self.studentsList:
+            if student.roll_no == roll_no:
+                student.display()
+                return
+        print("Student with roll number", roll_no, "not found.")
+
+
+def main():
+    
+    sms = StudentManagementSystem()
+
+    while True:
+        print("\n--- Student Management System ---")
+        print("1. Add Student")
+        print("2. Display All Students")
+        print("3. Find Student by Roll Number")
+        print("4. Exit")
+        choice = input("Enter your choice (1-4): ")
+        
+        if choice == "1":
+            name = input("Enter student name: ")
+            roll_no = input("Enter roll number: ")
+            marks = float(input("Enter marks: "))
+            sms.add_student(name, roll_no, marks)
+            print("Student added successfully!")
+        elif choice == "2":
+            print("\n--- Student Records ---")
+            sms.display_students()
+        elif choice == "3":
+            roll_no = input("Enter roll number to search: ")
+            sms.find_student(roll_no)
+        elif choice == "4":
+            print("Exiting !!!")
+            break
+        else:
+            print("Invalid choice. Please enter from above options")
+if __name__ == "__main__":
+    main()
+    
+    
+
+class Student:
+    def __init__(self, name, roll_no, marks):
+        self.name = name
+        self.roll_no = roll_no
+        self.marks = marks
+
+    def display(self):
+        print("Name:", self.name)
+        print("Roll Number:", self.roll_no)
+        print("Marks:", self.marks)
+        print("-" * 20)
+
+
+class EmployeeManagementSystem:
+    def __init__(self):
+        self.studentsList = []
+
+    def add_student(self, name, roll_no, marks):
+        student = Student(name, roll_no, marks)
+        self.studentsList.append(student)
+        return True
+
+    def display_students(self):
+        if not self.studentsList:
+            print("No student records found.")
+            return
+
+        for student in self.studentsList:
+            student.display()
+
+    def find_student(self, roll_no):
+        for student in self.studentsList:
+            if student.roll_no == roll_no:
+                student.display()
+                return
+        print("Student with roll number", roll_no, "not found.")
+
+
+def main():
+    
+    sms = EmployeeManagementSystem()
+
+    while True:
+        print("\n--- Student Management System ---")
+        print("1. Add Student")
+        print("2. Display All Students")
+        print("3. Find Student by Roll Number")
+        print("4. Exit")
+        choice = input("Enter your choice (1-4): ")
+        
+        if choice == "1":
+            name = input("Enter student name: ")
+            roll_no = input("Enter ")
+            marks = float(input("Enter Employee ID"))
+            sms.add_student(name, roll_no, marks)
+            print("Employee added successfully!")
+        elif choice == "2":
+            print("\n--- Employee Records ---")
+            sms.display_students()
+        elif choice == "3":
+            roll_no = input("Enter your salary")
+            sms.find_student(roll_no)
+        elif choice == "4":
+            print("Exiting !!!")
+            break
+        else:
+            print("Invalid choice. Please enter from above options")
+if __name__ == "__main__":
+    main()
+    
+    
+   
+class Student:
+    def __init__(self, name, roll_no, marks):
+        self.name = name
+        self.roll_no = roll_no
+        self.marks = marks
+
+    def display(self):
+        print("Name:", self.name)
+        print("Roll Number:", self.roll_no)
+        print("Marks:", self.marks)
+        print("-" * 20)
+
+
+class StudentManagementSystem:
+    def __init__(self):
+        self.studentsList = []
+
+    def add_student(self, name, roll_no, marks):
+        student = Student(name, roll_no, marks)
+        self.studentsList.append(student)
+        return True
+
+    def display_students(self):
+        if not self.studentsList:
+            print("No student records found.")
+            return
+
+        for student in self.studentsList:
+            student.display()
+
+    def find_student(self, roll_no):
+        for student in self.studentsList:
+            if student.roll_no == roll_no:
+                student.display()
+                return
+        print("Student with roll number", roll_no, "not found.")
+
+
+def main():
+    
+    sms = StudentManagementSystem()
+    while True:
+        print("\n--- Student Management System ---")
+        print("1. Add Student")
+        print("2. Display All Students")
+        print("3. Find Student by Roll Number")
+        print("4. Exit")
+
+        choice = input("Enter your choice (1-4): ")
+
+ 
+        if choice == "1":
+            name = input("Enter student name: ")
+            roll_no = input("Enter roll number: ")
+            marks = float(input("Enter marks: "))
+            sms.add_student(name, roll_no, marks)
+            print("Student added successfully!")
+
+        elif choice == "2":
+            print("\n--- Student Records ---")
+            sms.display_students()
+
+        elif choice == "3":
+            roll_no = input("Enter roll number to search: ")
+            sms.find_student(roll_no)
+
+        elif choice == "4":
+            print("Exiting program. Goodbye!")
+            break
+
+        else:
+            print("Invalid choice. Please enter 1, 2, 3, or 4.")
+
+
+if __name__ == "__main__":
+    main()
+    
+    
+'''
+
+class Employee:
+    def __init__(self, name, emp_id, salary):
+        self.name = name
+        self.emp_id = emp_id
+        self.salary = salary
+    def display(self):
+        print("Name:", self.name)
+        print("Employee ID:", self.emp_id)
+        print("Salary:", self.salary)
+        print("-" * 20)
+class EmployeeManagementSystem:
+    def __init__(self):
+        self.employee_list = []
+    def add_employee(self, name, emp_id, salary):
+        employee = Employee(name, emp_id, salary)
+        self.employee_list.append(employee)
+        return True
+    def find_employee(self, emp_id):
+        for employee in self.employee_list:
+            if employee.emp_id == emp_id:
+                return employee
+        return None
+    def remove_employee(self, emp_id):
+        employee = self.find_employee(emp_id)
+        if employee is not None:
+            self.employee_list.remove(employee)
+            return True
+        return False
+    def display_employees(self):
+        if not self.employee_list:
+            print("No employees in the list.")
+            return
+        for employee in self.employee_list:
+            employee.display()
+            
+def menu(system):
+    while True:
+        print("\n1. Add employee")
+        print("2. Remove employee")
+        print("3. View list")
+        print("4. Exit")
+        choice = input("Enter choice from above menu:")
+        if choice == '1':
+            name = input("Enter name:   ")
+            try:
+                emp_id = int(input("Enter employee ID:"))
+                salary = float(input("Enter salary:"))
+            except ValueError:
+                print("Invalid input. Employee ID must be an integer and salary must be a number.")
+                continue
+            system.add_employee(name, emp_id, salary)
+            print("Employee added.")
+        elif choice == '2':
+            try:
+                emp_id = int(input("Enter employee ID to remove:"))
+            except ValueError:
+                print("Invalid input. Employee ID must be an integer.")
+                continue
+            if system.remove_employee(emp_id):
+                print("Employee removed.")
+            else:
+                print("Employee not found.")
+        elif choice == '3':
+            print("\nAll employees:")
+            system.display_employees()
+        elif choice == '4':
+            print("Exiting...")
+            break
+        else:
+            print("Invalid choice. Enter 1, 2, 3, or 4.")
+
+
+def main():
+    system = EmployeeManagementSystem()
+    system.add_employee("Adesh", 101, 45000)
+    system.add_employee("Krish", 102, 52000)
+    system.add_employee("Shravani", 103, 39000)
+    system.add_employee('Devika', 104 , 35000)
+
+    menu(system)
+
+if __name__ == "__main__":
+    main()

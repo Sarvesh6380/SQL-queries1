@@ -20,34 +20,66 @@ finally:
         cursor.close()
         connection.close()
 '''
-
-
 import mysql.connector
 from mysql.connector import Error
 
+connection = None
+cursor = None
+
 try:
     connection = mysql.connector.connect(
-        host='localhost',
-        database='employeedb',
-        user='root',
-        password='root'
+        host="localhost",
+        database="employeedb",
+        user="root",
+        password="root",
     )
+
     if connection.is_connected():
         cursor = connection.cursor()
-        INSERT_QUERY = """INSERT INTO Employees
-(FirstName, LastName, Email, Salary, Gender, DepartmentID)
-VALUES (%s, %s, %s, %s, %s, %s)"""
-        data_to_insert = [
-            ('Rahul', 'Sharma', 'Aahul@gmail.com', 70000, 'M', 1),
-            ('Vriya', 'Verma', 'Vriya@gmail.com', 60000, 'F', 2),
-            ('Omit', 'Patel', 'Omit@gmail.com', 55000, 'M', 3)
+        print(f"Connected successfully to database: {connection.database}")
+
+        insert_employee_query = """
+            INSERT INTO employees
+                (FirstName, LastName, Email, Salary, Gender, DepartmentID)
+            VALUES (%s, %s, %s, %s, %s, %s)
+        """
+        ''' data_to_insert = [
+            ("Rahul", "Sharma", "Aahul@gmail.com", 70000, "M", 1),
+            ("Vriya", "Verma", "Vriya@gmail.com", 60000, "F", 2),
+            ("Omit", "Patel", "Omit@gmail.com", 55000, "M", 3),
         ]
-        cursor.executemany(INSERT_QUERY, data_to_insert)
+        cursor.executemany(insert_employee_query, data_to_insert)
+'''
+        insert_dept_query = """
+            INSERT INTO departments (DepartmentID, DepartmentName, Location)
+            VALUES (%s, %s, %s)
+        """
+        dept_values = [
+            (7, "Social Media", "Mumbai"),
+            (8, "PR", "Pune"),
+            (10, "NGO", "Bangalore"),
+        ]
+        cursor.executemany(insert_dept_query, dept_values)
+
+        update_query = """
+            UPDATE employees
+            SET LastName = 'Sharma'
+            WHERE FirstName = 'Virat'
+        """
+        cursor.execute(update_query)
+        delete_queury = "DELETE FROM employees WHERE FirstName = 'Virat'"
+
+        cursor.execute(delete_queury)
         connection.commit()
+        print("All SQL operations committed successfully.")
+
 except Error as e:
+    if connection is not None and connection.is_connected():
+        connection.rollback()
     print(f"Error occurred: {e}")
 
 finally:
-    if 'connection' in locals() and connection.is_connected():
+    if cursor is not None:
         cursor.close()
+    if connection is not None and connection.is_connected():
         connection.close()

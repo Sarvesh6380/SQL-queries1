@@ -49,7 +49,7 @@ try:
             ("Omit", "Patel", "Omit@gmail.com", 55000, "M", 3),
         ]
         cursor.executemany(insert_employee_query, data_to_insert)
-'''
+
         insert_dept_query = """
             INSERT INTO departments (DepartmentID, DepartmentName, Location)
             VALUES (%s, %s, %s)
@@ -66,12 +66,31 @@ try:
             SET LastName = 'Sharma'
             WHERE FirstName = 'Virat'
         """
-        cursor.execute(update_query)
-        delete_queury = "DELETE FROM employees WHERE FirstName = 'Virat'"
+        parent_query = "Delete From employee_project where EmployeeID = 1 "
+        cursor.execute(parent_query)
+        connection.commit()
 
-        cursor.execute(delete_queury)
+        query = "Delete From employees where FirstName = 'Rahul' "
+        cursor.execute(query)
         connection.commit()
         print("All SQL operations committed successfully.")
+        
+        cursor.execute("SELECT * FROM departments")
+        myresult = cursor.fetchall()
+        for data in myresult:
+            print(data)
+        
+        query = "SELECT * FROM employees ORDER BY FirstName"
+        cursor.execute(query)
+        myresult = cursor.fetchall()
+        for data in myresult:
+            print(data)
+        '''
+        query = "SELECT E.EmployeeID, E.FirstName, E.LastName,P.ProjectName FROM Employees E JOIN Employee_Project EP ON E.EmployeeID= EP.EmployeeID JOIN Projects P ON EP.ProjectID=P.ProjectID"
+        cursor.execute(query)
+        myresult = cursor.fetchall()
+        for data in myresult:
+            print(data)
 
 except Error as e:
     if connection is not None and connection.is_connected():

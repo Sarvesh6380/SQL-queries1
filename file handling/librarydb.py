@@ -27,7 +27,7 @@ try:
     )""")
     print("Table created successfully")
 
-    # Inser values
+    # Insert values
 
     insert_query = """INSERT INTO Books(Title, Author, Publication, Price) VALUES(%s, %s, %s, %s)
     values = [
@@ -36,8 +36,21 @@ try:
         ("The Last Kingdom", "Michael Bay", 2022, 450),
         ("Shadow Hunter", "David Johnson", 2023, 860)]"""
 
+    cursor.execute(insert_query)
+    connection.commit()
+
     print("Values inserted successfully")
-    '''
+
+    # Drop Table
+    cursor.execute("DROP TABLE IF EXISTS Books")
+    print("Table dropped successfully")
+
+    # Drop Database
+    cursor.execute("DROP DATABASE IF EXISTS LibraryDB")
+    print("Database dropped successfully")
+'''
+    
+    
 except Error as e:
     print(f"Error Ocuured - {e}")
 

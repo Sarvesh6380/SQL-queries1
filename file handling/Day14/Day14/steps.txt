@@ -1,0 +1,43 @@
+1. create virtual environment -> python -m venv .venv
+2. activate it 
+3. install django -> pip install 
+4. Create a project 
+in terminal -> 
+django-admin startproject my_tennis_club
+cd projectName
+
+run server -> python manage.py runserver
+
+5. to make members -> python manage.py migrate
+6. update models
+7. run commands ->
+        python manage.py makemigrations members
+        python manage.py migrate 
+        python manage.py sqlmigrate members 0001
+        python manage.py shell
+
+8. terminal (shell) ->
+        from members.models import Member
+        Member.objects.all()
+
+        member = Member(firstname = 'Tanisha', lastname = 'Thore')
+        member.save()
+        Member.objects.all().values()
+        x = Member.objects.all()[0]
+to update -> x.firstname
+'Tanisha'
+>>> x.firstname = "Tanii"
+>>> x.save() 
+
+to delete - x.delete()
+
+9. to create admin info
+python manage.py createsuperuser
+Username (leave blank to use 'tanisha'):                           
+Email address: t@gmail.com
+Password: Thore@100
+Password (again): 
+Superuser created successfully.
+
+10. Run server again check login
+11. add info to admin.py 

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee List</title>
+</head>
+<body>
+    <h1>Employees</h1>
+    <p><a href="{% url 'employee_create' %}">+ Add Employee</a></p>
+
+    {% if employees %}
+        <ul>
+            {% for emp in employees %}
+                <li>
+                    <a href="{% url 'employee_detail' emp.pk %}">{{ emp.emp_name }}</a>
+                    - {{ emp.department.dept_name }} ({{ emp.emp_experience }} yrs)
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No employees found.</p>
+    {% endif %}
+</body>
+</html>

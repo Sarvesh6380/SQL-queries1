@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}{{ action }}{% endblock %}
+
+{% block content %}
+<div class="card bg-white p-4 shadow-sm">
+    <h2 class="mb-3">{{ action }}</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success">Save</button>
+        <a class="btn btn-secondary" href="{% url 'member_list' %}">Cancel</a>
+    </form>
+</div>
+{% endblock %}

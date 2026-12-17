@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Gym Members{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">Gym Members</h1>
+    <div class="btn-group">
+        <a href="{% url 'member_list' %}" class="btn btn-sm {% if not selected_category %}btn-dark{% else %}btn-outline-dark{% endif %}">All</a>
+        {% for value, label in categories %}
+            <a href="?category={{ value }}" class="btn btn-sm {% if selected_category == value %}btn-dark{% else %}btn-outline-dark{% endif %}">{{ label }}</a>
+        {% endfor %}
+    </div>
+</div>
+
+{% if members %}
+    <table class="table table-striped table-bordered bg-white">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Membership Type</th>
+                <th>Age</th>
+                <th>Date of Joining</th>
+                <th>Duration (Months)</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for member in members %}
+                <tr>
+                    <td><a href="{% url 'member_detail' member.pk %}">{{ member.name }}</a></td>
+                    <td>{{ member.get_membership_type_display }}</td>
+                    <td>{{ member.age }}</td>
+                    <td>{{ member.date_of_joining }}</td>
+                    <td>{{ member.duration }}</td>
+                    <td>
+                        <a class="btn btn-sm btn-primary" href="{% url 'member_update' member.pk %}">Edit</a>
+                        <a class="btn btn-sm btn-danger" href="{% url 'member_delete' member.pk %}">Delete</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="alert alert-info">No gym members found for this category yet.</div>
+{% endif %}
+{% endblock %}

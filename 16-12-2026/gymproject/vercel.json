@@ -2,14 +2,14 @@
   "version": 2,
   "builds": [
     {
-      "src": "D:\\Saraswati\\SQL queries\\16-12-2026\\gymproject\\gymproject\\wsgi.py/wsgi.py",
+      "src": "gymproject/wsgi.py",
       "use": "@vercel/python"
     }
   ],
   "routes": [
     {
       "src": "/(.*)",
-      "dest": "D:\\Saraswati\\SQL queries\\16-12-2026\\gymproject\\gymproject\\wsgi.py"
+      "dest": "gymproject/wsgi.py"
     }
   ]
 }

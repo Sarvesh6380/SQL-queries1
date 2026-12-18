@@ -68,7 +68,7 @@ def database_config_from_url(url):
         options = database_config.setdefault("OPTIONS", {})
         ssl_mode = options.pop("ssl-mode", "").upper()
         if ssl_mode == "REQUIRED":
-            options["ssl"] = True
+            options["ssl"] = {"check_hostname": False}
         elif ssl_mode == "VERIFY_CA":
             options["ssl_verify_cert"] = True
         elif ssl_mode == "VERIFY_IDENTITY":

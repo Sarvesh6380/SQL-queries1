@@ -38,7 +38,7 @@ class CafePageTests(TestCase):
         )
 
         self.assertEqual(config["ENGINE"], "django.db.backends.mysql")
-        self.assertEqual(config["OPTIONS"], {"ssl": True})
+        self.assertEqual(config["OPTIONS"], {"ssl": {"check_hostname": False}})
 
     def test_dashboard_and_menu_render(self):
         response = self.client.get(reverse("dashboard"))

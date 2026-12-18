@@ -7,7 +7,16 @@ from django.utils import timezone
 
 
 class MenuItem(models.Model):
+    class FoodType(models.TextChoices):
+        VEG = "veg", "Veg"
+        NON_VEG = "non_veg", "Non-Veg"
+
     name = models.CharField(max_length=120, unique=True)
+    food_type = models.CharField(
+        max_length=7,
+        choices=FoodType.choices,
+        default=FoodType.VEG,
+    )
     category = models.CharField(max_length=60, default="Other")
     description = models.TextField(blank=True)
     price = models.DecimalField(max_digits=8, decimal_places=2, validators=[MinValueValidator(Decimal("0.01"))])

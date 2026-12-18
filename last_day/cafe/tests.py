@@ -31,6 +31,42 @@ class CafePageTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "₹120.50")
 
+    def test_menu_filters_food_type_and_add_dish_keeps_selection(self):
+        MenuItem.objects.create(
+            name="Chicken sandwich",
+            food_type=MenuItem.FoodType.NON_VEG,
+            category="Snacks",
+            price=Decimal("220.00"),
+        )
+        response = self.client.get(reverse("menu_list"), {"food_type": "veg"})
+        self.assertContains(response, "Filter coffee")
+        self.assertNotContains(response, "Chicken sandwich")
+
+        response = self.client.get(reverse("menu_create"), {"food_type": "non_veg"})
+        self.assertEqual(response.context["form"]["food_type"].value(), MenuItem.FoodType.NON_VEG)
+
+        response = self.client.post(
+            reverse("menu_create"),
+            {
+                "name": "Grilled chicken",
+                "food_type": MenuItem.FoodType.NON_VEG,
+                "category": "Main course",
+                "description": "",
+                "price": "350.00",
+                "is_available": "on",
+            },
+        )
+        self.assertRedirects(
+            response,
+            f"{reverse('menu_list')}?food_type=non_veg",
+        )
+        self.assertTrue(
+            MenuItem.objects.filter(
+                name="Grilled chicken",
+                food_type=MenuItem.FoodType.NON_VEG,
+            ).exists()
+        )
+
     def test_management_pages_render(self):
         reservation = Reservation.objects.create(
             customer_name="Meera",

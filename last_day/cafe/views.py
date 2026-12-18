@@ -5,6 +5,7 @@ from django.contrib import messages
 from django.db import transaction
 from django.db.models import Sum
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils import timezone
 
 from .forms import ExpenseForm, MenuItemForm, ReservationForm
@@ -34,15 +35,30 @@ def dashboard(request):
 
 
 def menu_list(request):
-    return render(request, "menu_list.html", {"menu_items": MenuItem.objects.all()})
+    selected_food_type = request.GET.get("food_type", "")
+    valid_food_types = dict(MenuItem.FoodType.choices)
+    if selected_food_type not in valid_food_types:
+        selected_food_type = ""
+    menu_items = MenuItem.objects.all()
+    if selected_food_type:
+        menu_items = menu_items.filter(food_type=selected_food_type)
+    return render(request, "menu_list.html", {
+        "menu_items": menu_items,
+        "food_types": MenuItem.FoodType.choices,
+        "selected_food_type": selected_food_type,
+    })
 
 
 def menu_create(request):
-    form = MenuItemForm(request.POST or None)
+    initial = {}
+    food_type = request.GET.get("food_type")
+    if food_type in dict(MenuItem.FoodType.choices):
+        initial["food_type"] = food_type
+    form = MenuItemForm(request.POST or None, initial=initial)
     if request.method == "POST" and form.is_valid():
         form.save()
         messages.success(request, "Menu item saved.")
-        return redirect("menu_list")
+        return redirect(f"{reverse('menu_list')}?food_type={form.instance.food_type}")
     return render(request, "form.html", {"form": form, "action": "Add menu item", "cancel_url": "menu_list"})
 
 
@@ -52,7 +68,7 @@ def menu_update(request, pk):
     if request.method == "POST" and form.is_valid():
         form.save()
         messages.success(request, "Menu item saved.")
-        return redirect("menu_list")
+        return redirect(f"{reverse('menu_list')}?food_type={form.instance.food_type}")
     return render(request, "form.html", {"form": form, "action": "Edit menu item", "cancel_url": "menu_list"})
 
 

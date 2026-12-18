@@ -5,8 +5,8 @@ from .models import Expense, MenuItem, Order, OrderItem, Reservation
 
 @admin.register(MenuItem)
 class MenuItemAdmin(admin.ModelAdmin):
-    list_display = ["name", "category", "price", "is_available"]
-    list_filter = ["category", "is_available"]
+    list_display = ["name", "food_type", "category", "price", "is_available"]
+    list_filter = ["food_type", "category", "is_available"]
     search_fields = ["name"]
 
 

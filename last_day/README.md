@@ -1,6 +1,6 @@
 # Copper & Crumb Cafe Management
 
-A Django cafe-management prototype with a menu, reservations for numbered tables, expense tracking, itemized bills, payment status, Django admin, and a REST API.
+A Django cafe-management prototype with a Veg/Non-Veg menu, reservations for numbered tables, expense tracking, itemized bills, payment status, Django admin, and a REST API.
 
 ## Run locally
 

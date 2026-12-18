@@ -7,9 +7,10 @@ from .models import Expense, MenuItem, Reservation
 class MenuItemForm(forms.ModelForm):
     class Meta:
         model = MenuItem
-        fields = ["name", "category", "description", "price", "is_available"]
+        fields = ["name", "food_type", "category", "description", "price", "is_available"]
         widgets = {
             "name": forms.TextInput(attrs={"class": "form-control"}),
+            "food_type": forms.Select(attrs={"class": "form-select"}),
             "category": forms.TextInput(attrs={"class": "form-control"}),
             "description": forms.Textarea(attrs={"class": "form-control", "rows": 3}),
             "price": forms.NumberInput(attrs={"class": "form-control", "min": "0.01", "step": "0.01"}),

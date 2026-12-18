@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Reservations{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">Reservations</h1>
+    <a class="btn btn-success btn-sm" href="{% url 'reservation_create' %}">+ Add Reservation</a>
+</div>
+{% if reservations %}
+    <div class="table-responsive">
+    <table class="table table-striped table-bordered bg-white">
+        <thead class="table-dark"><tr><th>Guest</th><th>Phone</th><th>Party</th><th>Table</th><th>Date &amp; Time</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+        {% for reservation in reservations %}
+            <tr>
+                <td><strong>{{ reservation.customer_name }}</strong>{% if reservation.notes %}<div class="small text-secondary">{{ reservation.notes }}</div>{% endif %}</td>
+                <td>{{ reservation.phone }}</td><td>{{ reservation.party_size }}</td><td>{% if reservation.table_number %}Table {{ reservation.table_number }}{% else %}Unassigned{% endif %}</td><td>{{ reservation.reserved_for|date:"d M Y, h:i A" }}</td>
+                <td>{{ reservation.get_status_display }}</td>
+                <td class="text-nowrap">
+                    <a class="btn btn-sm btn-primary" href="{% url 'reservation_update' reservation.pk %}">Edit</a>
+                    <a class="btn btn-sm btn-danger" href="{% url 'reservation_delete' reservation.pk %}">Delete</a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table></div>
+{% else %}
+    <div class="alert alert-info">No reservations have been added yet.</div>
+{% endif %}
+{% endblock %}

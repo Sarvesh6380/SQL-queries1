@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Cafe Costs{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <h1 class="mb-0">Costs &amp; Expenses</h1>
+    <a class="btn btn-success btn-sm" href="{% url 'expense_create' %}">+ Add Expense</a>
+</div>
+<p><strong>Total expenses:</strong> ₹{{ total|floatformat:2 }}</p>
+{% if expenses %}
+    <div class="table-responsive">
+    <table class="table table-striped table-bordered bg-white">
+        <thead class="table-dark"><tr><th>Description</th><th>Category</th><th>Date</th><th>Amount</th><th>Action</th></tr></thead>
+        <tbody>
+        {% for expense in expenses %}
+            <tr>
+                <td>{{ expense.description }}</td><td>{{ expense.category }}</td>
+                <td>{{ expense.spent_on|date:"d M Y" }}</td><td>₹{{ expense.amount|floatformat:2 }}</td>
+                <td><a class="btn btn-sm btn-danger" href="{% url 'expense_delete' expense.pk %}">Delete</a></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table></div>
+{% else %}
+    <div class="alert alert-info">No expenses have been recorded yet.</div>
+{% endif %}
+{% endblock %}

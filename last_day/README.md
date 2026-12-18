@@ -22,7 +22,7 @@ Open `http://127.0.0.1:8000/`. Local development uses SQLite by default. Create 
    - `SECRET_KEY`: a long, unique secret value.
    - `DEBUG`: `False`.
    - `DATABASE_URL`: the MySQL connection URL supplied by your database provider (usually `mysql://USER:PASSWORD@HOST:PORT/DATABASE`).
-4. Deploy the project. Its Vercel configuration points to `cafeproject/wsgi.py`, and Django's configured `STATIC_ROOT` allows static collection.
+4. Deploy the project with Vercel's Django preset. Vercel detects `manage.py` and the WSGI entry point, then collects static files from the configured `STATIC_ROOT`.
 5. Apply migrations to the same MySQL database before using the app:
 
    ```powershell

@@ -21,6 +21,15 @@ class CafePageTests(TestCase):
             price=Decimal("75.00"),
         )
 
+    def test_pymysql_provides_django_mysql_driver_compatibility(self):
+        import pymysql
+        import MySQLdb
+
+        from django.db.backends.mysql.base import Database
+
+        self.assertIs(MySQLdb, pymysql)
+        self.assertIs(Database, pymysql)
+
     def test_dashboard_and_menu_render(self):
         response = self.client.get(reverse("dashboard"))
         self.assertEqual(response.status_code, 200)

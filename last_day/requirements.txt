@@ -17,7 +17,6 @@ gunicorn==27.0.1
 h11==0.16.0
 idna==3.21
 mysql-connector-python==26.10.0
-mysqlclient==2.3.2
 opentelemetry-api==1.46.1
 pycparser==3.12
 pydantic==2.14.4

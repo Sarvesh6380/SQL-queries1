@@ -57,6 +57,30 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "cafeproject.wsgi.application"
 
+
+def database_config_from_url(url):
+    database_config = dj_database_url.parse(
+        url,
+        conn_max_age=600,
+        conn_health_checks=True,
+    )
+    if database_config["ENGINE"] == "django.db.backends.mysql":
+        options = database_config.setdefault("OPTIONS", {})
+        ssl_mode = options.pop("ssl-mode", "").upper()
+        if ssl_mode == "REQUIRED":
+            options["ssl"] = True
+        elif ssl_mode == "VERIFY_CA":
+            options["ssl_verify_cert"] = True
+        elif ssl_mode == "VERIFY_IDENTITY":
+            options["ssl_verify_cert"] = True
+            options["ssl_verify_identity"] = True
+        elif ssl_mode == "DISABLED":
+            options["ssl_disabled"] = True
+        elif ssl_mode and ssl_mode != "PREFERRED":
+            raise ImproperlyConfigured(f"Unsupported MySQL ssl-mode: {ssl_mode}")
+    return database_config
+
+
 database_url = os.environ.get("DATABASE_URL")
 if ON_VERCEL and not database_url:
     raise ImproperlyConfigured(
@@ -64,13 +88,7 @@ if ON_VERCEL and not database_url:
     )
 
 if database_url:
-    DATABASES = {
-        "default": dj_database_url.parse(
-            database_url,
-            conn_max_age=600,
-            conn_health_checks=True,
-        )
-    }
+    DATABASES = {"default": database_config_from_url(database_url)}
 else:
     DATABASES = {
         "default": {

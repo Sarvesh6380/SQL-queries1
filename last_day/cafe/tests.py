@@ -30,6 +30,16 @@ class CafePageTests(TestCase):
         self.assertIs(MySQLdb, pymysql)
         self.assertIs(Database, pymysql)
 
+    def test_mysql_ssl_mode_is_translated_for_pymysql(self):
+        from cafeproject.settings import database_config_from_url
+
+        config = database_config_from_url(
+            "mysql://user:pass@db.example:1234/cafe?ssl-mode=REQUIRED"
+        )
+
+        self.assertEqual(config["ENGINE"], "django.db.backends.mysql")
+        self.assertEqual(config["OPTIONS"], {"ssl": True})
+
     def test_dashboard_and_menu_render(self):
         response = self.client.get(reverse("dashboard"))
         self.assertEqual(response.status_code, 200)
